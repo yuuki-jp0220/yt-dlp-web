@@ -7,39 +7,94 @@
 <title>yt-dlp web</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;background:#101827;color:#edf2f7}
-*{box-sizing:border-box}body{margin:0;padding:24px 16px 48px;background:linear-gradient(160deg,#14243a,#101827 55%);min-height:100vh}
-main{max-width:680px;margin:auto}.tag{color:#8ee6bd;font-size:.85rem;font-weight:700;letter-spacing:.08em}
-h1{font-size:2rem;margin:.45rem 0}.sub{color:#b8c5d6;line-height:1.7}
-.panel{margin-top:22px;padding:20px;border:1px solid #34445b;border-radius:18px;background:#1a293d}
-h2{font-size:1.15rem;margin:0 0 12px}.steps{padding-left:1.4rem;line-height:1.9;color:#dce6f2}
-a.btn{display:block;text-align:center;text-decoration:none;background:#8ee6bd;color:#10251d;font-weight:800;padding:14px 18px;border-radius:12px;margin-top:16px}
-.note{font-size:.9rem;line-height:1.7;color:#b8c5d6}.warn{border-left:3px solid #f2c879;padding-left:12px}
-code{background:#0e1724;padding:2px 6px;border-radius:5px}
-footer{color:#8797ab;font-size:.8rem;margin-top:26px}
+*{box-sizing:border-box}body{margin:0;padding:22px 15px 42px;background:linear-gradient(155deg,#172b43,#101827 58%);min-height:100vh}
+main{max-width:680px;margin:auto}.tag{color:#8ee6bd;font-size:.78rem;font-weight:800;letter-spacing:.12em}
+h1{font-size:2rem;margin:.35rem 0}.sub{color:#b8c5d6;line-height:1.7;margin-top:0}
+.panel{margin-top:18px;padding:19px;border:1px solid #34445b;border-radius:17px;background:#1a293d}
+h2{font-size:1.08rem;margin:0 0 13px}.field-label{display:block;font-size:.9rem;font-weight:700;margin:13px 0 7px}
+input,select{width:100%;min-height:48px;border:1px solid #52647b;border-radius:10px;background:#0e1928;color:#f4f7fb;padding:11px 12px;font:inherit}
+input:focus,select:focus{outline:2px solid #8ee6bd;outline-offset:2px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+button,.btn{border:0;border-radius:11px;padding:13px 12px;font:700 .95rem system-ui;cursor:pointer;text-align:center;text-decoration:none}
+.primary{background:#8ee6bd;color:#10251d}.secondary{background:#31445c;color:#edf2f7}
+.status{margin-top:12px;padding:12px;border-radius:10px;background:#101d2e;color:#b8c5d6;font-size:.88rem;line-height:1.6;overflow-wrap:anywhere}
+.note{font-size:.88rem;line-height:1.7;color:#b8c5d6}.warn{border-left:3px solid #f2c879;padding-left:12px}
+.steps{padding-left:1.35rem;line-height:1.9;color:#dce6f2}
+footer{color:#8797ab;font-size:.78rem;margin-top:24px}
+@media(max-width:420px){.actions{grid-template-columns:1fr}}
 </style>
 </head>
 <body><main>
 <div class="tag">PERSONAL MEDIA TOOL</div>
 <h1>yt-dlp web</h1>
-<p class="sub">スマホから使いやすい、GitHub Actions連携のメディア保存ツール。処理とファイル受け取りはGitHub上で行います。</p>
+<p class="sub">スマホ向けのURL入力ページ。保存処理はGitHub Actionsで実行します。</p>
+
 <section class="panel">
-<h2>使い方</h2>
+<h2>① メディアURL</h2>
+<label class="field-label" for="mediaUrl">動画・音声のURL</label>
+<input id="mediaUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://..." aria-describedby="urlStatus">
+<label class="field-label" for="format">保存形式</label>
+<select id="format"><option value="mp4">MP4（動画）</option><option value="mp3">MP3（音声）</option></select>
+<div class="actions">
+<button class="primary" id="copyBtn" type="button">URLをコピー</button>
+<button class="secondary" id="openBtn" type="button">Actionsを開く ↗</button>
+</div>
+<div class="status" id="urlStatus" role="status" aria-live="polite">URLを入力すると、形式とURLを確認できます。</div>
+</section>
+
+<section class="panel">
+<h2>② 保存処理の進め方</h2>
 <ol class="steps">
-<li>下のボタンからGitHub Actionsを開く。</li>
-<li><code>Download media</code> を選び、<code>Run workflow</code> を押す。</li>
-<li>保存するURLと形式（MP4 / MP3）を入力して実行。</li>
-<li>処理が終わったら実行履歴を開き、<code>Artifacts</code> からファイルをダウンロード。</li>
+<li>上でURLを入力し、「URLをコピー」を押す。</li>
+<li>「Actionsを開く」からGitHubの実行画面へ移動。</li>
+<li><code>Download media</code> → <code>Run workflow</code> を選ぶ。</li>
+<li>URLと形式を入力して実行する。</li>
+<li>完了後、実行履歴の <code>Artifacts</code> からファイルを保存。</li>
 </ol>
-<a class="btn" href="https://github.com/yuuki-jp0220/yt-dlp-web/actions/workflows/download.yml">GitHub Actionsを開く ↗</a>
 </section>
+
 <section class="panel">
-<h2>対応形式</h2>
-<p class="note">MP4：動画と音声をまとめて保存<br>MP3：音声をMP3に変換して保存</p>
+<h2>動画情報のプレビューについて</h2>
+<p class="note">このGitHub Pages画面だけでは、動画サイトのURLからタイトル・サムネイル・再生時間を直接取得できません。サイト側のアクセス制限やブラウザの通信制約があるためです。現時点では情報取得機能は未接続です。</p>
 </section>
+
 <section class="panel">
 <h2>利用上の注意</h2>
 <p class="note warn">自分が権利を持つコンテンツ、または保存が明確に許可されているコンテンツだけに使用してください。各サービスの利用規約・権利者の条件を守ってください。DRMやアクセス制限の回避には対応しません。</p>
-<p class="note">このページ自体は静的な案内画面です。GitHubの認証情報をブラウザに入力させず、安全のためGitHub Actionsの画面で処理を開始します。</p>
+<p class="note">このページはGitHub認証情報を収集しません。GitHub Actionsの実行にはGitHubへのログインが必要です。</p>
 </section>
-<footer>yt-dlp web · GitHub Actions powered</footer>
-</main></body></html>
+<footer>yt-dlp web · GitHub Pages + GitHub Actions</footer>
+</main>
+<script>
+const urlInput=document.getElementById('mediaUrl');
+const formatInput=document.getElementById('format');
+const statusBox=document.getElementById('urlStatus');
+function getUrl(){
+ const raw=urlInput.value.trim();
+ try{
+  const u=new URL(raw);
+  if(!['http:','https:'].includes(u.protocol)) throw new Error();
+  return u.href;
+ }catch(e){return null;}
+}
+function updateStatus(){
+ const url=getUrl();
+ if(!url){statusBox.textContent=urlInput.value.trim()?'URLの形式を確認してね。http:// または https:// から始まるURLを入力してください。':'URLを入力すると、形式とURLを確認できます。';return;}
+ statusBox.textContent='URL形式：OK ／ 保存形式：'+formatInput.value.toUpperCase()+'\nURL：'+url+'\n※動画情報の自動取得はまだ未接続です。';
+}
+urlInput.addEventListener('input',updateStatus);
+formatInput.addEventListener('change',updateStatus);
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+ const url=getUrl();
+ if(!url){statusBox.textContent='先に有効なURLを入力してください。';return;}
+ try{await navigator.clipboard.writeText(url);statusBox.textContent='URLをコピーしました。GitHub Actionsの入力欄に貼り付けてください。';}
+ catch(e){urlInput.focus();urlInput.select();statusBox.textContent='自動コピーできませんでした。URLを選択したので、長押ししてコピーしてください。';}
+});
+document.getElementById('openBtn').addEventListener('click',()=>{
+ const url=getUrl();
+ if(!url){statusBox.textContent='先に有効なURLを入力してください。';return;}
+ window.open('https://github.com/yuuki-jp0220/yt-dlp-web/actions/workflows/download.yml','_blank','noopener');
+ statusBox.textContent='GitHub Actionsを開きます。URLと形式はActions側にも入力してください（この画面から自動送信はできません）。';
+});
+</script>
+</body></html>
