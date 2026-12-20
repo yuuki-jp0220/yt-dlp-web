@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>yt-dlp web</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;background:#101827;color:#edf2f7}
+*{box-sizing:border-box}body{margin:0;padding:24px 16px 48px;background:linear-gradient(160deg,#14243a,#101827 55%);min-height:100vh}
+main{max-width:680px;margin:auto}.tag{color:#8ee6bd;font-size:.85rem;font-weight:700;letter-spacing:.08em}
+h1{font-size:2rem;margin:.45rem 0}.sub{color:#b8c5d6;line-height:1.7}
+.panel{margin-top:22px;padding:20px;border:1px solid #34445b;border-radius:18px;background:#1a293d}
+h2{font-size:1.15rem;margin:0 0 12px}.steps{padding-left:1.4rem;line-height:1.9;color:#dce6f2}
+a.btn{display:block;text-align:center;text-decoration:none;background:#8ee6bd;color:#10251d;font-weight:800;padding:14px 18px;border-radius:12px;margin-top:16px}
+.note{font-size:.9rem;line-height:1.7;color:#b8c5d6}.warn{border-left:3px solid #f2c879;padding-left:12px}
+code{background:#0e1724;padding:2px 6px;border-radius:5px}
+footer{color:#8797ab;font-size:.8rem;margin-top:26px}
+</style>
+</head>
+<body><main>
+<div class="tag">PERSONAL MEDIA TOOL</div>
+<h1>yt-dlp web</h1>
+<p class="sub">スマホから使いやすい、GitHub Actions連携のメディア保存ツール。処理とファイル受け取りはGitHub上で行います。</p>
+<section class="panel">
+<h2>使い方</h2>
+<ol class="steps">
+<li>下のボタンからGitHub Actionsを開く。</li>
+<li><code>Download media</code> を選び、<code>Run workflow</code> を押す。</li>
+<li>保存するURLと形式（MP4 / MP3）を入力して実行。</li>
+<li>処理が終わったら実行履歴を開き、<code>Artifacts</code> からファイルをダウンロード。</li>
+</ol>
+<a class="btn" href="https://github.com/yuuki-jp0220/yt-dlp-web/actions/workflows/download.yml">GitHub Actionsを開く ↗</a>
+</section>
+<section class="panel">
+<h2>対応形式</h2>
+<p class="note">MP4：動画と音声をまとめて保存<br>MP3：音声をMP3に変換して保存</p>
+</section>
+<section class="panel">
+<h2>利用上の注意</h2>
+<p class="note warn">自分が権利を持つコンテンツ、または保存が明確に許可されているコンテンツだけに使用してください。各サービスの利用規約・権利者の条件を守ってください。DRMやアクセス制限の回避には対応しません。</p>
+<p class="note">このページ自体は静的な案内画面です。GitHubの認証情報をブラウザに入力させず、安全のためGitHub Actionsの画面で処理を開始します。</p>
+</section>
+<footer>yt-dlp web · GitHub Actions powered</footer>
+</main></body></html>
